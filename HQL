@@ -1,0 +1,17 @@
+@Restcontroller
+class student(){
+    @id int id,int marks;
+    public student(int id,int marks){
+        this.id=id;
+        this.marks=marks;
+        session s = sf.opensession();
+        transaction t = s.begintransaction();
+        student s1 = new student(id,marks);
+        s1.id = 1;
+        s1.marks = 90;
+        s.save(s1);
+        t.commit();
+        s.close();
+    }
+}
+
